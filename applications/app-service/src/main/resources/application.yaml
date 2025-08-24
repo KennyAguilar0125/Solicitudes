@@ -1,0 +1,40 @@
+server:
+  port: 8080
+  error:
+    include-message: always
+spring:
+  application:
+    name: "Solicitudes"
+  devtools:
+    add-properties: false
+  profiles:
+    include: null
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,prometheus,loggers"
+  endpoint:
+    health:
+      probes:
+        enabled: true
+cors:
+  allowed-origins: "http://localhost:4200,http://localhost:8080"
+
+adapters:
+  r2dbc:
+    host: "localhost"
+    port: 3307
+    database: "solicitud"
+    username: "root"
+    password: "r@ot25"
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v1/solicitud
+
+logging:
+  level:
+    co.com.pragma: DEBUG
