@@ -19,11 +19,10 @@ public class RequestDTO {
     @NotBlank(message = "no puede estar vacio o nulo")
     @Email(message = "debe tener formato valido")
     private String email;
-    @Digits(integer = 15, fraction = 0, message = "Formato de monto inválido")
+    @Digits(integer = 15, fraction = 2, message = "Formato de monto inválido")
     private BigDecimal amount;
-    @Digits(integer = 5, fraction = 0, message = "Formato de plazo inválido")
+    @Digits(integer = 5, fraction = 2, message = "Formato de plazo inválido")
     private Integer term;
-    @NotBlank(message = "no puede estar vacio o nulo")
     private String idStatus;
     @NotBlank(message = "no puede estar vacio o nulo")
     private String idLoanType;

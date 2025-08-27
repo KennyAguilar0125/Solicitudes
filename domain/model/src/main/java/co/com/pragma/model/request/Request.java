@@ -1,5 +1,7 @@
 package co.com.pragma.model.request;
 
+import co.com.pragma.model.loantype.LoanType;
+import co.com.pragma.model.status.Status;
 import lombok.*;
 
 import java.math.BigDecimal;

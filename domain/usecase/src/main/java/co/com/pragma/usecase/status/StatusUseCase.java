@@ -14,6 +14,10 @@ public class StatusUseCase implements IStatusUseCase {
         return statusRepository.findById(idStatus);
     }
 
+    public Mono<Status> findByName(String name) {
+        return statusRepository.findByName(name);
+    }
+
     public Flux<Status> findAll() {
         return statusRepository.findAll();
     }

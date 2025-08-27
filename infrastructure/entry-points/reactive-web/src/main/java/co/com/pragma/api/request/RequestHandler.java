@@ -48,7 +48,7 @@ public class RequestHandler {
                 .flatMap(requestUseCase::save)
                 .map(applicationDTOMapper::toResponse)
                 .flatMap(requestCreate -> {
-                    log.info("Solicitud Creada: {}", requestCreate.getIdRequest());
+                    log.info("Solicitud Creada");
                     return ServerResponse.status(HttpStatus.CREATED).bodyValue(requestCreate);
                 });
     }

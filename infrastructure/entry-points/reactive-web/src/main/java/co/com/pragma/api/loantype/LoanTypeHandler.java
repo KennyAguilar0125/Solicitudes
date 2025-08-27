@@ -48,7 +48,7 @@ public class LoanTypeHandler {
                 .flatMap(loanTypeUseCase::save)
                 .map(loanTypeDTOMapper::toResponse)
                 .flatMap(requestCreate -> {
-                    log.info("Tipo de prestamo Creada: {}", requestCreate.getIdLoanType());
+                    log.info("Tipo de prestamo Creada");
                     return ServerResponse.status(HttpStatus.CREATED).bodyValue(requestCreate);
                 });
     }

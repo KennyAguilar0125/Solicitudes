@@ -6,6 +6,7 @@ import co.com.pragma.r2dbc.entity.StatusEntity;
 import co.com.pragma.r2dbc.helper.ReactiveAdapterOperations;
 import org.reactivecommons.utils.ObjectMapper;
 import org.springframework.stereotype.Repository;
+import reactor.core.publisher.Mono;
 
 @Repository
 public class StatusReactiveRepositoryAdapter extends ReactiveAdapterOperations<
@@ -16,5 +17,11 @@ public class StatusReactiveRepositoryAdapter extends ReactiveAdapterOperations<
         > implements StatusRepository {
     public StatusReactiveRepositoryAdapter(StatusReactiveRepository repository, ObjectMapper mapper) {
         super(repository, mapper, d -> mapper.map(d, Status.class));
+    }
+
+
+    @Override
+    public Mono<Status> findByName(String name) {
+        return repository.findByName(name).map(this::toEntity);
     }
 }

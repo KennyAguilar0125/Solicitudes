@@ -7,6 +7,8 @@ import reactor.core.publisher.Mono;
 public interface StatusRepository {
     Mono<Status> findById(String idStatus);
 
+    Mono<Status> findByName(String name);
+
     Flux<Status> findAll();
 
     Mono<Status> save(Status status);

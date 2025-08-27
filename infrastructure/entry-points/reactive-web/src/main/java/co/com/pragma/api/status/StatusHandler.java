@@ -48,7 +48,7 @@ public class StatusHandler {
                 .flatMap(statusUseCase::save)
                 .map(statusDTOMapper::toResponse)
                 .flatMap(requestCreate -> {
-                    log.info("Estado Creada: {}", requestCreate.getIdStatus());
+                    log.info("Estado Creada");
                     return ServerResponse.status(HttpStatus.CREATED).bodyValue(requestCreate);
                 });
     }

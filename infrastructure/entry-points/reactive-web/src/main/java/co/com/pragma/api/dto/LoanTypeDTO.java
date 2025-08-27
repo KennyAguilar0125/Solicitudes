@@ -20,6 +20,6 @@ public class LoanTypeDTO {
     private BigDecimal minAmount;
     @Digits(integer = 15, fraction = 0, message = "Formato de monto maximo")
     private BigDecimal maxAmount;
-    @Digits(integer = 5, fraction = 0, message = "Formato de tasa interes")
+    @Digits(integer = 5, fraction = 2, message = "Formato de tasa interes")
     private Double interestRate;
 }

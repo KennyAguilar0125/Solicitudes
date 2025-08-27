@@ -14,6 +14,10 @@ public class LoanTypeUseCase implements ILoanTypeUseCase {
         return loanTypeRepository.findById(idLoanType);
     }
 
+    public Mono<LoanType> findByName(String name) {
+        return loanTypeRepository.findByName(name);
+    }
+
     public Flux<LoanType> findAll() {
         return loanTypeRepository.findAll();
     }
