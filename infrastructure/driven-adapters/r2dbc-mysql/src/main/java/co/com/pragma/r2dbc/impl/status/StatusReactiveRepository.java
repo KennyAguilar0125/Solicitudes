@@ -1,4 +1,4 @@
-package co.com.pragma.r2dbc.status;
+package co.com.pragma.r2dbc.impl.status;
 
 import co.com.pragma.r2dbc.entity.LoanTypeEntity;
 import co.com.pragma.r2dbc.entity.StatusEntity;

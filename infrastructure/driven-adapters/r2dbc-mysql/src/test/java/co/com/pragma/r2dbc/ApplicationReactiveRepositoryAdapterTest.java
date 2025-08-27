@@ -2,8 +2,8 @@ package co.com.pragma.r2dbc;
 
 import co.com.pragma.model.request.Request;
 import co.com.pragma.r2dbc.entity.RequestEntity;
-import co.com.pragma.r2dbc.request.RequestReactiveRepository;
-import co.com.pragma.r2dbc.request.RequestReactiveRepositoryAdapter;
+import co.com.pragma.r2dbc.impl.request.RequestReactiveRepository;
+import co.com.pragma.r2dbc.impl.request.RequestReactiveRepositoryAdapter;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;

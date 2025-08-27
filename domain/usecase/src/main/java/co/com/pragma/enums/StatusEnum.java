@@ -1,4 +1,4 @@
-package co.com.pragma.usecase.enums;
+package co.com.pragma.enums;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

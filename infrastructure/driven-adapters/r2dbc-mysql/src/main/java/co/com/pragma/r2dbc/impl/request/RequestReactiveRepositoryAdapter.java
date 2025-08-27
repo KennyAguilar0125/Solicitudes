@@ -1,4 +1,4 @@
-package co.com.pragma.r2dbc.request;
+package co.com.pragma.r2dbc.impl.request;
 
 import co.com.pragma.model.request.Request;
 import co.com.pragma.model.request.gateways.RequestRepository;

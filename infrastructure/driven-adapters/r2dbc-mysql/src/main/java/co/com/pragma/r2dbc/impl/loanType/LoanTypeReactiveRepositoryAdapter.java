@@ -1,4 +1,4 @@
-package co.com.pragma.r2dbc.loanType;
+package co.com.pragma.r2dbc.impl.loanType;
 
 import co.com.pragma.model.loantype.LoanType;
 import co.com.pragma.model.loantype.gateways.LoanTypeRepository;

@@ -1,4 +1,4 @@
-package co.com.pragma.r2dbc.loanType;
+package co.com.pragma.r2dbc.impl.loanType;
 
 import co.com.pragma.r2dbc.entity.LoanTypeEntity;
 import co.com.pragma.r2dbc.entity.RequestEntity;

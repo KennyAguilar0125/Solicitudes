@@ -1,5 +1,5 @@
 server:
-  port: 8080
+  port: 8081
   error:
     include-message: always
 spring:
@@ -38,3 +38,8 @@ springdoc:
 logging:
   level:
     co.com.pragma: DEBUG
+    org.springframework.web.reactive.function.client.WebClient: INFO
+
+external:
+  service:
+    base-url: "http://localhost:8080"

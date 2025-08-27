@@ -1,5 +1,6 @@
 package co.com.pragma.api.exceptionHandler;
 
+import co.com.pragma.model.exception.RecordNotFoundException;
 import jakarta.validation.ValidationException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.web.WebProperties;
@@ -68,7 +69,11 @@ public class GlobalExceptionHandler extends AbstractErrorWebExceptionHandler {
             return HttpStatus.UNAUTHORIZED; // No autorizado
         } else if (error instanceof AccessDeniedException) {
             return HttpStatus.FORBIDDEN; // Acceso prohibido
+        } else if (error instanceof RecordNotFoundException) {
+            return HttpStatus.NOT_FOUND; // Registro no encontrado
         }
+
+
         // Si no se puede determinar el tipo de error, devolver Internal Server Error por defecto
         return HttpStatus.INTERNAL_SERVER_ERROR;
     }
