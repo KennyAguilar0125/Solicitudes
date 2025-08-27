@@ -1,5 +1,6 @@
 package co.com.pragma.usecase.request;
 
+import co.com.pragma.model.exception.RecordNotFoundException;
 import co.com.pragma.model.loantype.LoanType;
 import co.com.pragma.model.request.Request;
 import co.com.pragma.model.request.gateways.RequestRepository;
@@ -30,7 +31,7 @@ public class RequestUseCase implements IRequestUseCase {
 
         if (request.getIdLoanType() != null) {
             Mono<LoanType> loanExist = loanTypeUseCase.findById(request.getIdLoanType())
-                    .switchIfEmpty(Mono.error(new IllegalArgumentException("El tipo de préstamo no existe")));
+                    .switchIfEmpty(Mono.error(new RecordNotFoundException("tipo de préstamo", request.getIdLoanType())));
 
             requestWithStatus = loanExist.flatMap(loanType -> {
                 if (request.getIdRequest() == null && request.getIdStatus() == null) {
@@ -41,7 +42,7 @@ public class RequestUseCase implements IRequestUseCase {
                             });
                 } else {
                     return statusUseCase.findById(request.getIdStatus())
-                            .switchIfEmpty(Mono.error(new IllegalArgumentException("El estado no existe")))
+                            .switchIfEmpty(Mono.error(new RecordNotFoundException("estado", request.getIdStatus())))
                             .then(Mono.just(request));
                 }
             });
