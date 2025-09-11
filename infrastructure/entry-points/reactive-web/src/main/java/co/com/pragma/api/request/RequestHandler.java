@@ -7,6 +7,9 @@ import co.com.pragma.usecase.request.IRequestUseCase;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.ReactiveSecurityContextHolder;
+import org.springframework.security.core.context.SecurityContext;
 import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.server.ServerRequest;
 import org.springframework.web.reactive.function.server.ServerResponse;
@@ -42,8 +45,21 @@ public class RequestHandler {
 
     public Mono<ServerResponse> save(ServerRequest serverRequest) {
         log.debug("Entra servicio save en Solicitud");
+
+        Mono<String> subMono = ReactiveSecurityContextHolder.getContext()
+                .map(SecurityContext::getAuthentication)
+                .map(Authentication::getName);
+
         return serverRequest.bodyToMono(RequestDTO.class)
                 .flatMap(validationHandler::validate)
+                .flatMap(requestDTO -> subMono.flatMap(sub -> {
+                    log.info("Solicitud Creada con sub: {}", sub);
+                    if (sub.equals(requestDTO.getEmail())) {
+                        return Mono.just(requestDTO);
+                    } else {
+                        return Mono.error(new IllegalArgumentException("El sub no coincide con el email"));
+                    }
+                }))
                 .map(applicationDTOMapper::toModel)
                 .flatMap(requestUseCase::save)
                 .map(applicationDTOMapper::toResponse)

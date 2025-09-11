@@ -14,6 +14,7 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-validation'
     implementation "org.springdoc:springdoc-openapi-starter-webflux-ui:$swaggerVersion"
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8"
+    implementation("org.springframework.boot:spring-boot-starter-security")
 }
 repositories {
     mavenCentral()

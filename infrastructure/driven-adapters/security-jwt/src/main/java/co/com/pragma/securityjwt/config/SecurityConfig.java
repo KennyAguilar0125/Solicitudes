@@ -37,7 +37,7 @@ public class SecurityConfig {
         return http
                 .csrf(ServerHttpSecurity.CsrfSpec::disable)
                 .authorizeExchange(exchangeSpec -> exchangeSpec
-                        .pathMatchers("/api/v1/solicitud/**").hasRole(RoleEnum.ASESOR.name())
+                        .pathMatchers("/api/v1/solicitud/**").hasRole(RoleEnum.CLIENTE.name())
                         .pathMatchers("/api/v1/estado/**").hasRole(RoleEnum.ASESOR.name())
                         .pathMatchers("/api/v1/tipoPrestamo/**").hasRole(RoleEnum.ASESOR.name())
                         .anyExchange().authenticated())

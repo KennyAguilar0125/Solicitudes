@@ -22,6 +22,7 @@ public class UserExternalServiceAdapter implements UserExternalServicePort {
 
     @Override
     public Mono<UserExternal> getUserByDocument(String document) {
+
         return webClientBuilder.build()
                 .get()
                 .uri(UriComponentsBuilder.fromUriString(baseUrl).path("/api/v1/usuarios/findByDocumentNumber/" + document).build().toUri())

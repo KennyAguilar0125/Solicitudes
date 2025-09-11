@@ -14,7 +14,7 @@ import java.math.BigDecimal;
 @Builder(toBuilder = true)
 public class RequestDTO {
     private String idRequest;
-    //@NotBlank(message = "no puede estar vacio o nulo")
+    @NotBlank(message = "no puede estar vacio o nulo")
     private String documentNumber;
     @NotBlank(message = "no puede estar vacio o nulo")
     @Email(message = "debe tener formato valido")
