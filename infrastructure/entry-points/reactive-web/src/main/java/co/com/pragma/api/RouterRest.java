@@ -210,7 +210,7 @@ public class RouterRest {
                                     MediaType.APPLICATION_JSON_VALUE
                             },
                             method = RequestMethod.GET,
-                            beanClass = StatusHandler.class,
+                            beanClass = LoanTypeHandler.class,
                             beanMethod = "findAll",
 
                             operation = @Operation(
@@ -232,7 +232,7 @@ public class RouterRest {
                                     MediaType.APPLICATION_JSON_VALUE
                             },
                             method = RequestMethod.GET,
-                            beanClass = StatusHandler.class,
+                            beanClass = LoanTypeHandler.class,
                             beanMethod = "findById",
 
                             operation = @Operation(
@@ -264,7 +264,7 @@ public class RouterRest {
                                     MediaType.APPLICATION_JSON_VALUE
                             },
                             method = RequestMethod.POST,
-                            beanClass = StatusHandler.class,
+                            beanClass = LoanTypeHandler.class,
                             beanMethod = "save",
 
                             operation = @Operation(
