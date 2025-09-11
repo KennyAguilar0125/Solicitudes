@@ -297,7 +297,7 @@ public class RouterRest {
                 .andRoute(POST("/api/v1/estado"), statusHandler::save)
                 //Tipo prestamo
                 .andRoute(GET("/api/v1/tipoPrestamo"), loanTypeHandler::findAll)
-                .andRoute(GET("/api/v1/estado/{idTipoPrestamo}"), loanTypeHandler::findById)
+                .andRoute(GET("/api/v1/tipoPrestamo/{idTipoPrestamo}"), loanTypeHandler::findById)
                 .andRoute(POST("/api/v1/tipoPrestamo"), loanTypeHandler::save);
     }
 }

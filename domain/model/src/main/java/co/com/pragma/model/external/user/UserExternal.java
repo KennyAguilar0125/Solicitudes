@@ -1,4 +1,4 @@
-package co.com.pragma.usecase.externalService;
+package co.com.pragma.model.external.user;
 
 import lombok.*;
 
@@ -10,7 +10,7 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder(toBuilder = true)
-public class UserExternalDTO {
+public class UserExternal {
     private String idUser;
     private String documentNumber;
     private String names;
@@ -20,4 +20,5 @@ public class UserExternalDTO {
     private String phoneNumber;
     private String email;
     private BigDecimal baseSalary;
+    private String idRol;
 }

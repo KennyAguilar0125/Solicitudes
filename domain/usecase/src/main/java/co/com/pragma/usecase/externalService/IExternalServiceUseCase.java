@@ -1,7 +1,8 @@
 package co.com.pragma.usecase.externalService;
 
+import co.com.pragma.model.external.user.UserExternal;
 import reactor.core.publisher.Mono;
 
 public interface IExternalServiceUseCase {
-    Mono<UserExternalDTO> validateExistDocumentNumber(String documentNumber);
+    Mono<UserExternal> validateExistDocumentNumber(String documentNumber);
 }
